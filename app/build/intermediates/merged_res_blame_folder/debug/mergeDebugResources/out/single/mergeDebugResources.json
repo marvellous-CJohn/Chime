@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.duration.alarm.app-debug-4:/drawable_ic_launcher.xml.flat",
+        "source": "com.duration.alarm.app-main-6:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\marve\\.gradle\\daemon\\8.10.2\\com.duration.alarm.app-debug-4:\\drawable_ic_launcher.xml.flat",
+        "source": "C:\\Users\\marve\\.gradle\\daemon\\8.10.2\\com.duration.alarm.app-main-6:\\drawable\\ic_launcher.xml"
+    }
+]
