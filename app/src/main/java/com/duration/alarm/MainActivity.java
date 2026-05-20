@@ -11,6 +11,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
@@ -42,8 +43,15 @@ public class MainActivity extends android.app.Activity {
     }
 
     private void buildLayout() {
+        FrameLayout shell = new FrameLayout(this);
+        shell.setBackgroundColor(Ui.BG);
+
         LinearLayout root = Ui.root(this);
         root.setPadding(Ui.dp(this, 18), Ui.dp(this, 26), Ui.dp(this, 18), Ui.dp(this, 18));
+        shell.addView(root, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+        ));
 
         TextView title = text("Chime", 38, Ui.TEXT, Typeface.BOLD);
         root.addView(title);
@@ -55,7 +63,7 @@ public class MainActivity extends android.app.Activity {
         ScrollView scrollView = new ScrollView(this);
         listBox = Ui.root(this);
         listBox.setBackgroundColor(Color.TRANSPARENT);
-        emptyView = text("还没有闹钟\n点击下方 + 添加", 18, Ui.MUTED, Typeface.BOLD);
+        emptyView = text("还没有闹钟\n点击右下角 + 添加", 18, Ui.MUTED, Typeface.BOLD);
         emptyView.setGravity(Gravity.CENTER);
         emptyView.setPadding(0, Ui.dp(this, 80), 0, Ui.dp(this, 80));
         listBox.addView(emptyView);
@@ -64,14 +72,57 @@ public class MainActivity extends android.app.Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1
         ));
 
-        Button add = Ui.primaryButton(this, "+");
-        add.setTextSize(34);
-        add.setOnClickListener(v -> startActivity(new Intent(this, AddAlarmActivity.class)));
-        LinearLayout.LayoutParams addParams = new LinearLayout.LayoutParams(Ui.dp(this, 76), Ui.dp(this, 76));
-        addParams.gravity = Gravity.CENTER_HORIZONTAL;
-        root.addView(add, addParams);
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setGravity(Gravity.CENTER);
+        actions.setBackgroundColor(Color.TRANSPARENT);
 
-        setContentView(root);
+        Button add = floatingButton("+", 32, Ui.SAGE, Ui.INK);
+        add.setOnClickListener(v -> startActivity(new Intent(this, AddAlarmActivity.class)));
+        actions.addView(add, new LinearLayout.LayoutParams(Ui.dp(this, 60), Ui.dp(this, 60)));
+
+        ImageButton voice = floatingIconButton(R.drawable.ic_mic, Ui.BLUE);
+        voice.setOnClickListener(v -> startActivity(new Intent(this, VoiceAlarmActivity.class)));
+        voice.setOnLongClickListener(v -> {
+            Intent intent = new Intent(this, VoiceAlarmActivity.class);
+            intent.putExtra("autoListen", true);
+            startActivity(intent);
+            return true;
+        });
+        LinearLayout.LayoutParams voiceParams = new LinearLayout.LayoutParams(Ui.dp(this, 60), Ui.dp(this, 60));
+        voiceParams.leftMargin = Ui.dp(this, 12);
+        actions.addView(voice, voiceParams);
+
+        FrameLayout.LayoutParams actionParams = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT
+        );
+        actionParams.gravity = Gravity.RIGHT | Gravity.BOTTOM;
+        actionParams.rightMargin = Ui.dp(this, 18);
+        actionParams.bottomMargin = Ui.dp(this, 24);
+        shell.addView(actions, actionParams);
+
+        setContentView(shell);
+    }
+
+    private Button floatingButton(String label, int textSize, int color, int textColor) {
+        Button button = new Button(this);
+        button.setText(label);
+        button.setTextSize(textSize);
+        button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        button.setTextColor(textColor);
+        button.setBackground(Ui.rounded(this, color, 999, Color.argb(40, 255, 255, 255)));
+        return button;
+    }
+
+    private ImageButton floatingIconButton(int iconRes, int color) {
+        ImageButton button = new ImageButton(this);
+        button.setImageResource(iconRes);
+        button.setColorFilter(Ui.INK);
+        button.setBackground(Ui.rounded(this, color, 999, Color.argb(40, 255, 255, 255)));
+        button.setScaleType(ImageButton.ScaleType.CENTER);
+        button.setPadding(Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16));
+        return button;
     }
 
     private void renderAlarms() {

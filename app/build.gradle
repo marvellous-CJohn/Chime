@@ -10,7 +10,32 @@ android {
         applicationId "com.duration.alarm"
         minSdk 26
         targetSdk 35
-        versionCode 1
-        versionName "1.0"
+        versionCode 20000
+        versionName "2.0.0"
+        buildConfigField "String", "XUNFEI_APP_ID", "\"${localProperty("xunfei.appId")}\""
+        buildConfigField "String", "XUNFEI_API_KEY", "\"${localProperty("xunfei.apiKey")}\""
+        buildConfigField "String", "XUNFEI_API_SECRET", "\"${localProperty("xunfei.apiSecret")}\""
     }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation "com.squareup.okhttp3:okhttp:4.12.0"
+}
+
+def localProperty(String key) {
+    def properties = new Properties()
+    def file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.withInputStream { properties.load(it) }
+    }
+    return properties.getProperty(key, "")
 }
