@@ -1,7 +1,0 @@
-#Wed May 20 13:30:07 CST 2026
-base.1=C\:\\Users\\marve\\Documents\\Codex\\2026-05-19\\app-app-16-magic6\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\10\\classes.dex
-path.1=10/classes.dex
-base.0=C\:\\Users\\marve\\Documents\\Codex\\2026-05-19\\app-app-16-magic6\\android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
-renamed.1=classes2.dex
-renamed.0=classes.dex
-path.0=0/classes.dex
